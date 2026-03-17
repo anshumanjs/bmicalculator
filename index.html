@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon_atoms.ico" type="image/x-icon">
+    <title>BMI Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <!-- Background decoration -->
+    <div class="bg-decoration">
+        <div class="bg-circle bg-circle-1"></div>
+        <div class="bg-circle bg-circle-2"></div>
+        <div class="bg-circle bg-circle-3"></div>
+    </div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-icon">
+                <img src="https://mgx-backend-cdn.metadl.com/generate/images/798298/2026-03-17/23cb3467-2e5b-43b5-809a-47276354a071.png"
+                    alt="BMI Scale Icon" class="header-icon-img">
+            </div>
+            <h1 class="header-title">BMI Calculator</h1>
+            <p class="header-subtitle">Calculate your Body Mass Index and discover your health category</p>
+        </header>
+
+        <!-- Main Card -->
+        <main class="calculator-card">
+            <!-- Unit Toggle -->
+            <div class="unit-toggle-container">
+                <span class="unit-label">Units:</span>
+                <div class="unit-toggle">
+                    <button class="unit-btn active" data-unit="metric" id="metricBtn">Metric</button>
+                    <button class="unit-btn" data-unit="imperial" id="imperialBtn">Imperial</button>
+                    <div class="toggle-slider" id="toggleSlider"></div>
+                </div>
+            </div>
+
+            <!-- Input Section -->
+            <div class="input-section">
+                <!-- Height Input -->
+                <div class="input-group">
+                    <label class="input-label" for="height">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M8 6l4-4 4 4M8 18l4 4 4-4" />
+                        </svg>
+                        Height
+                    </label>
+                    <div class="input-wrapper" id="heightWrapper">
+                        <!-- Metric height -->
+                        <div class="metric-input" id="metricHeight">
+                            <input type="number" id="heightCm" placeholder="175" min="50" max="300" step="0.1">
+                            <span class="input-unit">cm</span>
+                        </div>
+                        <!-- Imperial height -->
+                        <div class="imperial-input hidden" id="imperialHeight">
+                            <div class="dual-input">
+                                <div class="mini-input">
+                                    <input type="number" id="heightFt" placeholder="5" min="1" max="8" step="1">
+                                    <span class="input-unit">ft</span>
+                                </div>
+                                <div class="mini-input">
+                                    <input type="number" id="heightIn" placeholder="9" min="0" max="11" step="1">
+                                    <span class="input-unit">in</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weight Input -->
+                <div class="input-group">
+                    <label class="input-label" for="weight">
+                        <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M12 6v6l4 2" />
+                        </svg>
+                        Weight
+                    </label>
+                    <div class="input-wrapper" id="weightWrapper">
+                        <!-- Metric weight -->
+                        <div class="metric-input" id="metricWeight">
+                            <input type="number" id="weightKg" placeholder="70" min="10" max="500" step="0.1">
+                            <span class="input-unit">kg</span>
+                        </div>
+                        <!-- Imperial weight -->
+                        <div class="imperial-input hidden" id="imperialWeight">
+                            <input type="number" id="weightLbs" placeholder="154" min="20" max="1100" step="0.1">
+                            <span class="input-unit">lbs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculate Button -->
+            <button class="calculate-btn" id="calculateBtn">
+                <span class="btn-text">Calculate BMI</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </button>
+
+            <!-- Result Section (hidden by default) -->
+            <div class="result-section hidden" id="resultSection">
+                <div class="result-divider"></div>
+
+                <!-- BMI Gauge -->
+                <div class="gauge-container">
+                    <svg class="gauge-svg" viewBox="0 0 200 120" id="gaugeSvg">
+                        <!-- Background arc segments -->
+                        <path class="gauge-bg-segment underweight-seg" d="M 20 100 A 80 80 0 0 1 56.4 34.8"
+                            stroke="#17a2b8" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.25" />
+                        <path class="gauge-bg-segment normal-seg" d="M 60.4 32.2 A 80 80 0 0 1 120 20"
+                            stroke="#28a745" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.25" />
+                        <path class="gauge-bg-segment overweight-seg" d="M 124 20.4 A 80 80 0 0 1 156 42"
+                            stroke="#ffc107" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.25" />
+                        <path class="gauge-bg-segment obese-seg" d="M 158 45 A 80 80 0 0 1 180 100"
+                            stroke="#dc3545" stroke-width="12" fill="none" stroke-linecap="round" opacity="0.25" />
+
+                        <!-- Needle -->
+                        <line id="gaugeNeedle" x1="100" y1="100" x2="100" y2="30" stroke="#2d3436" stroke-width="3"
+                            stroke-linecap="round" transform="rotate(-90, 100, 100)" />
+                        <circle cx="100" cy="100" r="6" fill="#2d3436" />
+                        <circle cx="100" cy="100" r="3" fill="#fff" />
+                    </svg>
+
+                    <!-- Gauge labels -->
+                    <div class="gauge-labels">
+                        <span class="gauge-label" style="color: #17a2b8;">Underweight</span>
+                        <span class="gauge-label" style="color: #28a745;">Normal</span>
+                        <span class="gauge-label" style="color: #ffc107;">Overweight</span>
+                        <span class="gauge-label" style="color: #dc3545;">Obese</span>
+                    </div>
+                </div>
+
+                <!-- BMI Value -->
+                <div class="bmi-value-container">
+                    <span class="bmi-label">Your BMI</span>
+                    <span class="bmi-value" id="bmiValue">0.0</span>
+                </div>
+
+                <!-- Category Badge -->
+                <div class="category-badge" id="categoryBadge">
+                    <span class="category-icon" id="categoryIcon">✓</span>
+                    <span class="category-text" id="categoryText">Normal Weight</span>
+                </div>
+
+                <!-- Info Card -->
+                <div class="info-card" id="infoCard">
+                    <p class="info-text" id="infoText">Your BMI indicates a healthy weight range.</p>
+                    <div class="bmi-range-bar">
+                        <div class="range-segment" style="background: #17a2b8;" title="Underweight: < 18.5"></div>
+                        <div class="range-segment" style="background: #28a745;" title="Normal: 18.5 - 24.9"></div>
+                        <div class="range-segment" style="background: #ffc107;" title="Overweight: 25 - 29.9"></div>
+                        <div class="range-segment" style="background: #dc3545;" title="Obese: ≥ 30"></div>
+                    </div>
+                    <div class="range-labels">
+                        <span>&lt;18.5</span>
+                        <span>18.5-24.9</span>
+                        <span>25-29.9</span>
+                        <span>≥30</span>
+                    </div>
+                </div>
+
+                <!-- Reset Button -->
+                <button class="reset-btn" id="resetBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <path d="M1 4v6h6M23 20v-6h-6" />
+                        <path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15" />
+                    </svg>
+                    Reset
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer illustration -->
+        <footer class="footer">
+            <img src="https://mgx-backend-cdn.metadl.com/generate/images/798298/2026-03-17/2457b6ef-dc3f-42fb-b4a8-a577affc3c35.png"
+                alt="Healthy Lifestyle" class="footer-illustration">
+            <p class="footer-text">Stay healthy, stay happy! 💪</p>
+        </footer>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+</body>
+
+</html>

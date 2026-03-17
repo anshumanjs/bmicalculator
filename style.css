@@ -1,0 +1,690 @@
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #667eea;
+    --primary-dark: #764ba2;
+    --underweight: #17a2b8;
+    --normal: #28a745;
+    --overweight: #ffc107;
+    --obese: #dc3545;
+    --text-primary: #2d3436;
+    --text-secondary: #636e72;
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    --shadow-hover: 0 25px 70px rgba(0, 0, 0, 0.18);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* ===== Background Decoration ===== */
+.bg-decoration {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.1;
+    background: white;
+}
+
+.bg-circle-1 {
+    width: 400px;
+    height: 400px;
+    top: -100px;
+    right: -100px;
+    animation: float 8s ease-in-out infinite;
+}
+
+.bg-circle-2 {
+    width: 300px;
+    height: 300px;
+    bottom: -50px;
+    left: -80px;
+    animation: float 10s ease-in-out infinite reverse;
+}
+
+.bg-circle-3 {
+    width: 200px;
+    height: 200px;
+    top: 50%;
+    left: 50%;
+    animation: float 6s ease-in-out infinite 2s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* ===== App Container ===== */
+.app-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+/* ===== Header ===== */
+.header {
+    text-align: center;
+    color: white;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.header-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 16px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.3); }
+    50% { box-shadow: 0 0 0 15px rgba(255, 255, 255, 0); }
+}
+
+.header-icon-img {
+    width: 54px;
+    height: 54px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.header-title {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.header-subtitle {
+    font-size: 0.95rem;
+    font-weight: 300;
+    opacity: 0.9;
+    max-width: 320px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* ===== Calculator Card ===== */
+.calculator-card {
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Unit Toggle ===== */
+.unit-toggle-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.unit-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.unit-toggle {
+    position: relative;
+    display: flex;
+    background: #f0f0f5;
+    border-radius: 30px;
+    padding: 4px;
+    gap: 0;
+}
+
+.unit-btn {
+    position: relative;
+    z-index: 2;
+    padding: 8px 24px;
+    border: none;
+    background: transparent;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color var(--transition);
+    border-radius: 26px;
+}
+
+.unit-btn.active {
+    color: white;
+}
+
+.toggle-slider {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: calc(50% - 4px);
+    height: calc(100% - 8px);
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border-radius: 26px;
+    transition: transform var(--transition);
+    z-index: 1;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.toggle-slider.right {
+    transform: translateX(100%);
+}
+
+/* ===== Input Section ===== */
+.input-section {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.input-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--primary);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.metric-input,
+.imperial-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.metric-input input,
+.imperial-input > input {
+    width: 100%;
+    padding: 14px 60px 14px 18px;
+    border: 2px solid #e8e8ef;
+    border-radius: var(--radius-sm);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: #fafafe;
+    transition: all var(--transition);
+    outline: none;
+}
+
+.metric-input input:focus,
+.imperial-input > input:focus,
+.mini-input input:focus {
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+}
+
+.metric-input .input-unit,
+.imperial-input > .input-unit {
+    position: absolute;
+    right: 18px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+    pointer-events: none;
+}
+
+.dual-input {
+    display: flex;
+    gap: 12px;
+}
+
+.mini-input {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.mini-input input {
+    width: 100%;
+    padding: 14px 44px 14px 18px;
+    border: 2px solid #e8e8ef;
+    border-radius: var(--radius-sm);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    background: #fafafe;
+    transition: all var(--transition);
+    outline: none;
+}
+
+.mini-input .input-unit {
+    position: absolute;
+    right: 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--primary);
+    pointer-events: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* ===== Calculate Button ===== */
+.calculate-btn {
+    width: 100%;
+    padding: 16px 32px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all var(--transition);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.calculate-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.calculate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 35px rgba(102, 126, 234, 0.45);
+}
+
+.calculate-btn:hover::before {
+    left: 100%;
+}
+
+.calculate-btn:active {
+    transform: translateY(0);
+}
+
+.btn-arrow {
+    width: 20px;
+    height: 20px;
+    transition: transform var(--transition);
+}
+
+.calculate-btn:hover .btn-arrow {
+    transform: translateX(4px);
+}
+
+/* ===== Result Section ===== */
+.result-section {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.result-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e0e0e8, transparent);
+    margin: 28px 0;
+}
+
+/* ===== Gauge ===== */
+.gauge-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.gauge-svg {
+    width: 220px;
+    height: 132px;
+    margin: 0 auto;
+}
+
+.gauge-labels {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px;
+    margin-top: 4px;
+}
+
+.gauge-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+/* ===== BMI Value ===== */
+.bmi-value-container {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.bmi-label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.bmi-value {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+    transition: color var(--transition);
+}
+
+/* ===== Category Badge ===== */
+.category-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 28px;
+    border-radius: 50px;
+    margin: 0 auto 20px;
+    width: fit-content;
+    font-weight: 600;
+    font-size: 1rem;
+    color: white;
+    transition: all var(--transition);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.category-badge.underweight {
+    background: linear-gradient(135deg, #17a2b8, #138496);
+}
+
+.category-badge.normal {
+    background: linear-gradient(135deg, #28a745, #1e7e34);
+}
+
+.category-badge.overweight {
+    background: linear-gradient(135deg, #ffc107, #e0a800);
+    color: #2d3436;
+}
+
+.category-badge.obese {
+    background: linear-gradient(135deg, #dc3545, #bd2130);
+}
+
+.category-icon {
+    font-size: 1.2rem;
+}
+
+/* ===== Info Card ===== */
+.info-card {
+    background: #f8f9fe;
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #ececf5;
+}
+
+.info-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.bmi-range-bar {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 10px;
+    gap: 2px;
+}
+
+.range-segment {
+    flex: 1;
+    border-radius: 4px;
+    transition: transform var(--transition);
+}
+
+.range-segment:hover {
+    transform: scaleY(1.5);
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 8px;
+}
+
+.range-labels span {
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* ===== Reset Button ===== */
+.reset-btn {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    border: 2px solid #e0e0e8;
+    border-radius: var(--radius-sm);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all var(--transition);
+}
+
+.reset-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: rgba(102, 126, 234, 0.05);
+}
+
+/* ===== Footer ===== */
+.footer {
+    text-align: center;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.footer-illustration {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    margin-bottom: 12px;
+    transition: transform var(--transition);
+}
+
+.footer-illustration:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.footer-text {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0.9;
+}
+
+/* ===== Shake Animation ===== */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+.input-error {
+    border-color: var(--obese) !important;
+    background: #fff5f5 !important;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 520px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    .header-title {
+        font-size: 1.6rem;
+    }
+
+    .header-subtitle {
+        font-size: 0.85rem;
+    }
+
+    .calculator-card {
+        padding: 24px 20px;
+    }
+
+    .bmi-value {
+        font-size: 2.8rem;
+    }
+
+    .gauge-svg {
+        width: 180px;
+        height: 108px;
+    }
+
+    .unit-btn {
+        padding: 8px 18px;
+        font-size: 0.8rem;
+    }
+
+    .header-icon {
+        width: 64px;
+        height: 64px;
+    }
+
+    .header-icon-img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .footer-illustration {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+@media (max-width: 360px) {
+    .calculator-card {
+        padding: 20px 16px;
+    }
+
+    .gauge-labels {
+        padding: 0;
+    }
+
+    .gauge-label {
+        font-size: 0.55rem;
+    }
+}
